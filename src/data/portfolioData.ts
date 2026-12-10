@@ -26,7 +26,7 @@ export const LENSES: readonly Lens[] = [
     blurb: 'Systems, security, shipping',
     statement: 'I take products from prototype to production, and keep them running.',
     lede: 'Sole or lead engineer on five live products at a UK fintech group in under a year: a data room platform, an iOS and Android app with its website, a startup marketplace and an investor demo.',
-    plateOrder: ['data-rooms', 'app', 'launch500', 'demo'],
+    plateOrder: ['data-rooms', 'app', 'launch500'],
     storyOrder: ['measure', 'proof', 'review', 'pace'],
     growthOrder: ['search', 'social', 'documents', 'tacobell'],
     skillOrder: ['frontend', 'backend', 'cloud', 'ai', 'security', 'product'],
@@ -46,7 +46,7 @@ export const LENSES: readonly Lens[] = [
     blurb: 'Launches, audiences, search',
     statement: 'I build products people can find, trust and pay for.',
     lede: 'Relaunched 99 App’s social presence and grew Instagram from under 100 to 6,000+ followers, doubled search impressions for 99 Data Rooms, and took a startup marketplace to live payments in 15 days.',
-    plateOrder: ['app', 'launch500', 'data-rooms', 'demo'],
+    plateOrder: ['app', 'launch500', 'data-rooms'],
     storyOrder: ['pace', 'review', 'measure', 'proof'],
     growthOrder: ['social', 'search', 'documents', 'tacobell'],
     skillOrder: ['product', 'frontend', 'ai', 'backend', 'security', 'cloud'],
@@ -64,7 +64,7 @@ export const LENSES: readonly Lens[] = [
     blurb: 'Process, compliance, people',
     statement: 'I turn messy work into systems that run, from a restaurant floor to a fintech launch.',
     lede: 'Promoted to Shift Manager at Taco Bell, then Marketing Lead, now owning releases, UK GDPR compliance, and board and investor materials across a fintech group.',
-    plateOrder: ['launch500', 'data-rooms', 'app', 'demo'],
+    plateOrder: ['launch500', 'data-rooms', 'app'],
     storyOrder: ['proof', 'pace', 'review', 'measure'],
     growthOrder: ['documents', 'tacobell', 'social', 'search'],
     skillOrder: ['security', 'product', 'cloud', 'backend', 'frontend', 'ai'],
@@ -101,7 +101,7 @@ export const PLATES: readonly Plate[] = [
       result:
         'A live UK product, named LaunchBuff Tournament #7 Champion by community vote and listed in the Official MCP Registry. Search impressions roughly doubled in six weeks.',
     },
-    shots: [desk('dr-desk', '99 Data Rooms home page: Send it. And watch it being read.')],
+    shots: [desk('dr-desk', '99 Data Rooms home page: Share documents. Complete agreements. Keep work moving.')],
     proof: [
       { label: '99datarooms.com', url: 'https://99datarooms.com' },
       { label: 'LaunchBuff Tournament #7', url: 'https://launchbuff.com/tournaments/7' },
@@ -156,34 +156,11 @@ export const PLATES: readonly Plate[] = [
       result:
         'Taking payments 15 days after the first commit, then 14 releases in its first two weeks. Billed server requests cut by 99.8% along the way.',
     },
-    shots: [desk('l500-desk', 'Launch500 home page: the startups building software worth paying for')],
+    shots: [desk('l500-desk', 'Launch500 home page: Discover ambition. Challenge conventions. Shape tomorrow.')],
     proof: [
       { label: 'launch500.com', url: 'https://launch500.com' },
       { label: 'llms.txt', url: 'https://launch500.com/llms.txt' },
     ],
-  },
-  {
-    id: 'demo',
-    title: '99 App demo',
-    where: 'Interactive prototype',
-    kind: 'phones',
-    year: '2026',
-    outcome: 'An interactive neobank prototype that gave investors a product to hold before the app existed.',
-    figure: { value: '42', label: 'screens, built to WCAG AA' },
-    stack: 'React, TypeScript, Capacitor',
-    role: 'Designed and built it',
-    status: 'Live demo.',
-    story: {
-      problem: 'Investors were being asked to back an app they could not yet hold.',
-      did: 'Designed and built a navigable prototype of the whole product: a navigation dial, shared spaces, settle-up, cards and chat-to-pay, built to WCAG AA.',
-      result: 'A live demo used in investor conversations, and the reference the real app was built against.',
-    },
-    shots: [
-      phone('demo-2', '99 App demo home screen with balance, transactions and the navigation dial'),
-      phone('demo-3', '99 App demo Settle screen for paying people back'),
-      phone('demo-4', '99 App demo Cards screen'),
-    ],
-    proof: [{ label: 'Open the demo', url: 'https://99app-demo-prototype.99ft.workers.dev' }],
   },
 ];
 

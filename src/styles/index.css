@@ -713,11 +713,6 @@ kbd {
 .panel__media:hover .fan__phone:nth-child(3) {
   transform: translateX(-4%) rotate(8deg) translateY(4%);
 }
-.fan--demo .fan__phone {
-  border: 6px solid #0b0b0a;
-  border-radius: 30px;
-}
-
 /* ---------- case study ---------- */
 .case {
   width: min(1180px, calc(100vw - 24px));

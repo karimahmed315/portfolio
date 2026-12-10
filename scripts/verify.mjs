@@ -23,7 +23,6 @@ const expected = [
   'https://launchbuff.com/tournaments/7',
   'https://registry.modelcontextprotocol.io',
   'https://99app.co.uk',
-  'https://99app-demo-prototype.99ft.workers.dev',
   'https://github.com/karimahmed315',
   'https://sortmysamples.netlify.app',
   'https://www.instagram.com/99appuk/',
@@ -55,7 +54,7 @@ const sameSet = (field, ids) => {
     assert.deepStrictEqual(got, [...ids].sort(), `${field} must list each item once: ${m[1]}`);
   }
 };
-sameSet('plateOrder', ['data-rooms', 'app', 'launch500', 'demo']);
+sameSet('plateOrder', ['data-rooms', 'app', 'launch500']);
 sameSet('storyOrder', ['measure', 'proof', 'review', 'pace']);
 sameSet('growthOrder', ['social', 'search', 'documents', 'tacobell']);
 sameSet('skillOrder', ['frontend', 'backend', 'cloud', 'ai', 'security', 'product']);
