@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-ssr/
+.wrangler/
+.env
+.env.*
+.dev.vars
+.mcp.json
+*.log
+.DS_Store
