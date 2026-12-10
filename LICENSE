@@ -1,0 +1,14 @@
+Copyright (c) 2026 Karim Abdou. All rights reserved.
+
+This repository is public so that its source can be read and reviewed. No licence is
+granted to copy, modify, distribute, or otherwise reuse the code, text, images, or
+documents in it, in whole or in part, without the copyright holder's written permission.
+
+Third-party material keeps its own licence:
+
+- Fraunces and Inter Tight fonts (public/fonts): SIL Open Font License, Version 1.1.
+  See public/fonts/OFL-Fraunces.txt and public/fonts/OFL-InterTight.txt.
+- npm dependencies: the licences stated by each package.
+
+Product names, logos, and screenshots belong to their respective owners and appear
+here only to document work the author contributed to.
