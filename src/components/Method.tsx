@@ -1,7 +1,7 @@
 import type { ComponentType, CSSProperties } from 'react';
 import { STORIES } from '../data/portfolioData';
-import { useInView } from '../hooks';
-import { useCountUp } from '../motion';
+import { useInView } from '../lib/hooks';
+import { useCountUp } from '../lib/motion';
 import type { Lens, Story } from '../types/portfolio';
 import { IconCheck, IconCross } from './Icons';
 import { Room } from './Room';

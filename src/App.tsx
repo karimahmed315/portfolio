@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { LENSES, ROOM_IDS } from './data/portfolioData';
-import { sectionId, useActiveSection, useLens, useReveal, useTheme } from './hooks';
-import { morph, useScrollProgress } from './motion';
+import { sectionId, useActiveSection, useLens, useReveal, useTheme } from './lib/hooks';
+import { morph, useScrollProgress } from './lib/motion';
 import { CaseView } from './components/CaseView';
 import { Foundations, Growth } from './components/Exhibits';
 import { Header } from './components/Header';

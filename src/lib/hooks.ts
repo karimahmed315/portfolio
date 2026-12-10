@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
-import { LENS_IDS, ROOM_IDS } from './data/portfolioData';
-import type { LensId, RoomId, Theme } from './types/portfolio';
+import { LENS_IDS, ROOM_IDS } from '../data/portfolioData';
+import type { LensId, RoomId, Theme } from '../types/portfolio';
 
 export const prefersReducedMotion = (): boolean =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

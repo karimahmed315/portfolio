@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CHECKS, CV, LENSES } from '../data/portfolioData';
-import { prefersReducedMotion } from '../hooks';
+import { prefersReducedMotion } from '../lib/hooks';
 import type { Lens, LensId, Theme } from '../types/portfolio';
 import { IconDownload } from './Icons';
 import { Typeset } from './Typeset';
@@ -14,7 +14,7 @@ function useInk() {
     let stop: (() => void) | null = null;
     let cancelled = false;
     const begin = () => {
-      import('../ink').then(({ startInk }) => {
+      import('../lib/ink').then(({ startInk }) => {
         if (cancelled) return;
         const handle = startInk(el, prefersReducedMotion());
         if (handle !== null) {

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { ROOMS } from '../data/portfolioData';
-import { useInView } from '../hooks';
-import { useCountUp } from '../motion';
+import { useInView } from '../lib/hooks';
+import { useCountUp } from '../lib/motion';
 import type { Lens, RoomId } from '../types/portfolio';
 
 export function RoomHead({ id, lens }: { id: RoomId; lens: Lens }) {
