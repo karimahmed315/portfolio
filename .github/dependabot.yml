@@ -5,10 +5,15 @@ updates:
     schedule:
       interval: weekly
     groups:
-      dev-dependencies:
-        dependency-type: development
-      runtime:
-        dependency-type: production
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet; revisit when it does.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Node type definitions follow the Node major pinned in .nvmrc.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
