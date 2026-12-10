@@ -1,2 +1,4 @@
+# Cloudflare Pages response headers.
+# Preview: keep the pages.dev address out of search results until the site moves to its own domain.
 /*
   X-Robots-Tag: noindex

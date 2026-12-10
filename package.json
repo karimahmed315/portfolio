@@ -1,8 +1,19 @@
 {
   "name": "karim-abdou-portfolio",
-  "private": true,
   "version": "1.0.0",
+  "description": "Karim Abdou's portfolio: an exhibition-style site, prerendered React 19 on Cloudflare Pages",
+  "private": true,
+  "license": "UNLICENSED",
+  "author": "Karim Abdou",
+  "homepage": "https://karimabdou.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karimahmed315/portfolio.git"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
