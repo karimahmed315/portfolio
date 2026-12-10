@@ -1,10 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { RefObject } from 'react';
 import { LENS_IDS, ROOM_IDS } from '../data/portfolioData';
 import type { LensId, RoomId, Theme } from '../types/portfolio';
 
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+
 export const prefersReducedMotion = (): boolean =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  typeof window !== 'undefined' && window.matchMedia(REDUCED_MOTION).matches;
+
+const subscribeReducedMotion = (onChange: () => void): (() => void) => {
+  const query = window.matchMedia(REDUCED_MOTION);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+};
 
 /* ---------- hash: #lens or #lens/room ---------- */
 type Place = RoomId | 'top' | 'take';
@@ -58,24 +66,27 @@ export function useLens() {
 /*
  * ---------- theme ----------
  * The inline script in index.html sets data-theme before paint, so colours are right from the first frame.
- * React starts from 'light' like the prerendered HTML, then adopts the real theme after hydration.
+ * The <html> attribute is the source of truth. React reads it as an external store: the server snapshot is 'light'
+ * (matching the prerendered HTML) and the client snapshot takes over after hydration.
  */
+const themeListeners = new Set<() => void>();
+const subscribeTheme = (onChange: () => void): (() => void) => {
+  themeListeners.add(onChange);
+  return () => themeListeners.delete(onChange);
+};
+const readTheme = (): Theme => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>('light');
-  useEffect(() => {
-    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
-  }, []);
+  const theme = useSyncExternalStore(subscribeTheme, readTheme, (): Theme => 'light');
   const toggle = useCallback(() => {
-    setTheme((t) => {
-      const next: Theme = t === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try {
-        localStorage.setItem('theme', next);
-      } catch {
-        /* Storage can be blocked (private mode); the theme still applies for this visit. */
-      }
-      return next;
-    });
+    const next: Theme = readTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      /* Storage can be blocked (private mode); the theme still applies for this visit. */
+    }
+    themeListeners.forEach((notify) => notify());
   }, []);
   return { theme, toggle };
 }
@@ -152,13 +163,15 @@ export function useReveal(key: string): void {
 export function useInView<T extends Element>(margin = '0px 0px 10% 0px'): [RefObject<T | null>, boolean] {
   const ref = useRef<T | null>(null);
   const [seen, setSeen] = useState(false);
+  // Without motion (or without IntersectionObserver) everything counts as seen; false on the server, like the HTML.
+  const showAll = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => prefersReducedMotion() || !('IntersectionObserver' in window),
+    () => false,
+  );
   useEffect(() => {
     const el = ref.current;
-    if (el === null) return;
-    if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
-      setSeen(true);
-      return;
-    }
+    if (el === null || showAll) return;
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -170,6 +183,6 @@ export function useInView<T extends Element>(margin = '0px 0px 10% 0px'): [RefOb
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [margin]);
-  return [ref, seen];
+  }, [margin, showAll]);
+  return [ref, seen || showAll];
 }

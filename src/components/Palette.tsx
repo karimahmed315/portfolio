@@ -22,6 +22,14 @@ interface Props {
 export function Palette({ open, onClose, setLens, goTo, toggleTheme, theme, openCase }: Props) {
   const [q, setQ] = useState('');
   const [sel, setSel] = useState(0);
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setQ('');
+      setSel(0);
+    }
+  }
   const input = useRef<HTMLInputElement>(null);
 
   const cmds = useMemo<Cmd[]>(() => {
@@ -45,15 +53,10 @@ export function Palette({ open, onClose, setLens, goTo, toggleTheme, theme, open
   }, [cmds, q]);
 
   useEffect(() => {
-    if (open) {
-      setQ('');
-      setSel(0);
-      const t = setTimeout(() => input.current?.focus(), 0);
-      return () => clearTimeout(t);
-    }
+    if (!open) return;
+    const t = setTimeout(() => input.current?.focus(), 0);
+    return () => clearTimeout(t);
   }, [open]);
-
-  useEffect(() => setSel(0), [q]);
 
   if (!open) return null;
 
@@ -87,7 +90,10 @@ export function Palette({ open, onClose, setLens, goTo, toggleTheme, theme, open
         <input
           ref={input}
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => {
+            setQ(e.target.value);
+            setSel(0);
+          }}
           placeholder="Jump to a room, open a case study, switch lens"
           role="combobox"
           aria-expanded="true"
