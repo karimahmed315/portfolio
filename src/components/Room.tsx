@@ -15,7 +15,17 @@ export function RoomHead({ id, lens }: { id: RoomId; lens: Lens }) {
   );
 }
 
-export function Room({ id, lens, inverse, children }: { id: RoomId; lens: Lens; inverse?: boolean; children: ReactNode }) {
+export function Room({
+  id,
+  lens,
+  inverse,
+  children,
+}: {
+  id: RoomId;
+  lens: Lens;
+  inverse?: boolean;
+  children: ReactNode;
+}) {
   return (
     <section id={`room-${id}`} className={`room${inverse ? ' room--inverse' : ''}`} aria-labelledby={`h-${id}`}>
       <div className="wrap">

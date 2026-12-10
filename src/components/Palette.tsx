@@ -37,10 +37,32 @@ export function Palette({ open, onClose, setLens, goTo, toggleTheme, theme, open
       { id: 'top', label: 'Go to the top', hint: 'Room', run: () => goTo('top') },
       ...ROOM_IDS.map((r) => ({ id: r, label: `Go to ${ROOMS[r].title}`, hint: 'Room', run: () => goTo(r) })),
       { id: 'take', label: 'Go to the CV and contact', hint: 'Room', run: () => goTo('take') },
-      ...PLATES.map((p) => ({ id: `case-${p.id}`, label: `Open the ${p.title} case study`, hint: 'Case', run: () => openCase(p.id) })),
-      ...LENSES.map((l) => ({ id: `lens-${l.id}`, label: `Read the work as ${l.name}`, hint: 'Lens', run: () => setLens(l.id) })),
-      { id: 'cv', label: 'Download the CV', hint: 'PDF', run: () => window.open(theme === 'dark' ? CV.dark.file : CV.light.file, '_blank') },
-      ...PLATES.flatMap((p) => p.proof.map((l) => ({ id: `${p.id}-${l.url}`, label: `${p.title}: ${l.label}`, hint: 'Proof link', run: () => window.open(l.url, '_blank', 'noopener') }))),
+      ...PLATES.map((p) => ({
+        id: `case-${p.id}`,
+        label: `Open the ${p.title} case study`,
+        hint: 'Case',
+        run: () => openCase(p.id),
+      })),
+      ...LENSES.map((l) => ({
+        id: `lens-${l.id}`,
+        label: `Read the work as ${l.name}`,
+        hint: 'Lens',
+        run: () => setLens(l.id),
+      })),
+      {
+        id: 'cv',
+        label: 'Download the CV',
+        hint: 'PDF',
+        run: () => window.open(theme === 'dark' ? CV.dark.file : CV.light.file, '_blank'),
+      },
+      ...PLATES.flatMap((p) =>
+        p.proof.map((l) => ({
+          id: `${p.id}-${l.url}`,
+          label: `${p.title}: ${l.label}`,
+          hint: 'Proof link',
+          run: () => window.open(l.url, '_blank', 'noopener'),
+        })),
+      ),
       { id: 'theme', label: 'Toggle daylight and after-hours theme', hint: 'Theme', run: toggleTheme },
       { id: 'mail', label: `Email ${EMAIL}`, hint: 'Contact', run: () => (window.location.href = `mailto:${EMAIL}`) },
     ];

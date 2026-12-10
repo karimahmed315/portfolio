@@ -2,11 +2,11 @@
 
 Source of Karim Abdou's portfolio site: React 19, TypeScript and Vite, prerendered to static HTML, hosted on Cloudflare Pages.
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Local dev server |
+| Command          | What it does                                                 |
+| ---------------- | ------------------------------------------------------------ |
+| `npm run dev`    | Local dev server                                             |
 | `npm run verify` | Content rules, strict types, production build with prerender |
-| `npm run deploy` | Verify, then upload `dist/` to Cloudflare Pages |
+| `npm run deploy` | Verify, then upload `dist/` to Cloudflare Pages              |
 
 Content lives in `src/data/portfolioData.ts`. Public facts and own-output numbers only.
 

@@ -81,7 +81,10 @@ export function useCountUp<T extends HTMLElement>(value: string, active: boolean
     const format = (n: number) => {
       const digits = parsed.decimals ? n.toFixed(parsed.decimals) : String(Math.round(n));
       const body = parsed.grouped
-        ? Number(digits).toLocaleString('en-GB', { minimumFractionDigits: parsed.decimals, maximumFractionDigits: parsed.decimals })
+        ? Number(digits).toLocaleString('en-GB', {
+            minimumFractionDigits: parsed.decimals,
+            maximumFractionDigits: parsed.decimals,
+          })
         : digits;
       return `${parsed.prefix}${body}${parsed.suffix}`;
     };

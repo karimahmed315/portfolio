@@ -8,8 +8,24 @@ function CvPreview() {
     <div className="cvstack" aria-hidden="true">
       {[0, 1].map((i) => (
         <div key={i} className={`cvstack__page cvstack__page--${i + 1}`}>
-          <img className="cvstack__light" src={CV.light.pages[i]} width={900} height={1273} alt="" loading="lazy" decoding="async" />
-          <img className="cvstack__dark" src={CV.dark.pages[i]} width={900} height={1273} alt="" loading="lazy" decoding="async" />
+          <img
+            className="cvstack__light"
+            src={CV.light.pages[i]}
+            width={900}
+            height={1273}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            className="cvstack__dark"
+            src={CV.dark.pages[i]}
+            width={900}
+            height={1273}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       ))}
     </div>
@@ -52,8 +68,12 @@ export function Take({ lens, theme, toggleTheme }: { lens: Lens; theme: Theme; t
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </p>
           <p className="take__links">
-            <a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
+            <a href={LINKEDIN} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <a href={GITHUB} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
             <span>London, with UK right to work</span>
           </p>
 

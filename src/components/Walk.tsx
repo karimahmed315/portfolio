@@ -82,7 +82,11 @@ function Panel({ plate, open, openCase }: { plate: Plate; open: string | null; o
   const style = { viewTransitionName: `plate-${plate.id}` } as CSSProperties;
   return (
     <article className={`panel panel--${plate.kind}`} style={style} aria-labelledby={`p-${plate.id}`}>
-      <button className="panel__media" onClick={() => openCase(plate.id)} aria-label={`Open the ${plate.title} case study`}>
+      <button
+        className="panel__media"
+        onClick={() => openCase(plate.id)}
+        aria-label={`Open the ${plate.title} case study`}
+      >
         <Shots plate={plate} name={open === plate.id ? undefined : `shot-${plate.id}`} />
       </button>
       <div className="panel__text">

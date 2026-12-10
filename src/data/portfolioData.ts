@@ -25,17 +25,19 @@ export const LENSES: readonly Lens[] = [
     name: 'Engineering',
     blurb: 'Systems, security, shipping',
     statement: 'I take products from prototype to production, and keep them running.',
-    lede:
-      'Sole or lead engineer on five live products at a UK fintech group in under a year: a data room platform, an iOS and Android app with its website, a startup marketplace and an investor demo.',
+    lede: 'Sole or lead engineer on five live products at a UK fintech group in under a year: a data room platform, an iOS and Android app with its website, a startup marketplace and an investor demo.',
     plateOrder: ['data-rooms', 'app', 'launch500', 'demo'],
     storyOrder: ['measure', 'proof', 'review', 'pace'],
     growthOrder: ['search', 'social', 'documents', 'tacobell'],
     skillOrder: ['frontend', 'backend', 'cloud', 'ai', 'security', 'product'],
     roomNotes: {
       work: 'Four live products. Every plate links to the real thing, so you can check the work before you read about it.',
-      method: 'The habits behind the pace: measure first, prove it before it ships, and treat review as part of the build.',
-      growth: 'Engineering only matters if people find it and can run it. Search, launches and the documents around them.',
-      foundations: 'Where it started: a degree in electronics, a wearable tested by real users, and AI that runs on your own machine.',
+      method:
+        'The habits behind the pace: measure first, prove it before it ships, and treat review as part of the build.',
+      growth:
+        'Engineering only matters if people find it and can run it. Search, launches and the documents around them.',
+      foundations:
+        'Where it started: a degree in electronics, a wearable tested by real users, and AI that runs on your own machine.',
     },
   },
   {
@@ -43,8 +45,7 @@ export const LENSES: readonly Lens[] = [
     name: 'Product & growth',
     blurb: 'Launches, audiences, search',
     statement: 'I build products people can find, trust and pay for.',
-    lede:
-      'Relaunched 99 App’s social presence and grew Instagram from under 100 to 6,000+ followers, doubled search impressions for 99 Data Rooms, and took a startup marketplace to live payments in 15 days.',
+    lede: 'Relaunched 99 App’s social presence and grew Instagram from under 100 to 6,000+ followers, doubled search impressions for 99 Data Rooms, and took a startup marketplace to live payments in 15 days.',
     plateOrder: ['app', 'launch500', 'data-rooms', 'demo'],
     storyOrder: ['pace', 'review', 'measure', 'proof'],
     growthOrder: ['social', 'search', 'documents', 'tacobell'],
@@ -53,7 +54,8 @@ export const LENSES: readonly Lens[] = [
       work: 'Each product went from idea to something people can use, find and pay for. Every plate links to the live product.',
       method: 'How launches stay fast without breaking: a date, a plan, and proof at every step.',
       growth: 'Audiences, search rankings and the launch that turned a waitlist into users.',
-      foundations: 'Product instincts started with real users: a wearable rated Excellent and a tool built for music producers.',
+      foundations:
+        'Product instincts started with real users: a wearable rated Excellent and a tool built for music producers.',
     },
   },
   {
@@ -61,8 +63,7 @@ export const LENSES: readonly Lens[] = [
     name: 'Operations & delivery',
     blurb: 'Process, compliance, people',
     statement: 'I turn messy work into systems that run, from a restaurant floor to a fintech launch.',
-    lede:
-      'Promoted to Shift Manager at Taco Bell, then Marketing Lead, now owning releases, UK GDPR compliance, and board and investor materials across a fintech group.',
+    lede: 'Promoted to Shift Manager at Taco Bell, then Marketing Lead, now owning releases, UK GDPR compliance, and board and investor materials across a fintech group.',
     plateOrder: ['launch500', 'data-rooms', 'app', 'demo'],
     storyOrder: ['proof', 'pace', 'review', 'measure'],
     growthOrder: ['documents', 'tacobell', 'social', 'search'],
@@ -97,7 +98,8 @@ export const PLATES: readonly Plate[] = [
     story: {
       problem: 'A founder prototype with no security model, for documents that are confidential by definition.',
       did: 'Made the database itself enforce who can see each file, with automated tests proving it on every change and a tamper-evident trail of every access. Added e-signatures, LLM-powered legal drafting, billing, and a secure MCP server so AI assistants can work inside a data room with the owner’s consent.',
-      result: 'A live UK product, named LaunchBuff Tournament #7 Champion by community vote and listed in the Official MCP Registry. Search impressions roughly doubled in six weeks.',
+      result:
+        'A live UK product, named LaunchBuff Tournament #7 Champion by community vote and listed in the Official MCP Registry. Search impressions roughly doubled in six weeks.',
     },
     shots: [desk('dr-desk', '99 Data Rooms home page: Send it. And watch it being read.')],
     proof: [
@@ -112,7 +114,8 @@ export const PLATES: readonly Plate[] = [
     where: 'App Store and Google Play',
     kind: 'phones',
     year: '2026',
-    outcome: 'A Sharia-aligned fintech app, launched on the App Store and Google Play, with its website rebuilt alongside.',
+    outcome:
+      'A Sharia-aligned fintech app, launched on the App Store and Google Play, with its website rebuilt alongside.',
     figure: { value: '1,550+', label: 'people on the waitlist, public count' },
     stack: 'React, TypeScript, cross-platform iOS and Android, PostgreSQL, Firebase, Next.js',
     role: 'Lead engineer',
@@ -121,7 +124,8 @@ export const PLATES: readonly Plate[] = [
     story: {
       problem: 'A finance app that handles faith-related data has to pass two strict reviews: Apple’s, and UK GDPR’s.',
       did: 'Owned the build, signing and release pipeline for both stores, built explicit consent for special-category data, data subject rights and push notifications end to end, and rebuilt the website on Next.js and Cloudflare.',
-      result: 'Approved and live on both stores in July 2026, launched to a waitlist of about 1,400 that has kept growing since.',
+      result:
+        'Approved and live on both stores in July 2026, launched to a waitlist of about 1,400 that has kept growing since.',
     },
     shots: [
       phone('app-1-home', '99 App on the App Store: Climb the queue, showing a waitlist standing of number one'),
@@ -149,7 +153,8 @@ export const PLATES: readonly Plate[] = [
     story: {
       problem: 'A one-day front-end prototype and a launch date.',
       did: 'Wrote the production plan as the first pull request, then built the database security, Stripe payments and a guarded release pipeline, plus llms.txt and a read-only MCP server so AI search can read the catalogue.',
-      result: 'Taking payments 15 days after the first commit, then 14 releases in its first two weeks. Billed server requests cut by 99.8% along the way.',
+      result:
+        'Taking payments 15 days after the first commit, then 14 releases in its first two weeks. Billed server requests cut by 99.8% along the way.',
     },
     shots: [desk('l500-desk', 'Launch500 home page: the startups building software worth paying for')],
     proof: [
@@ -277,12 +282,38 @@ export const FOUNDATIONS: readonly Exhibit[] = [
 ];
 
 export const SKILLS: readonly SkillGroup[] = [
-  { id: 'frontend', name: 'Frontend and mobile', items: 'React, Next.js, TypeScript, Tailwind CSS, cross-platform iOS and Android, App Store and Google Play releases' },
-  { id: 'backend', name: 'Backend and data', items: 'PostgreSQL, REST APIs, serverless and edge functions, webhooks, job queues and scheduling' },
-  { id: 'cloud', name: 'Cloud and delivery', items: 'AWS, Cloudflare, CI/CD with GitHub Actions, release management, backups and recovery' },
-  { id: 'ai', name: 'AI and ML', items: 'LLM application development, AI agents and tool use, Model Context Protocol, PyTorch, scikit-learn, computer vision, NLP' },
-  { id: 'security', name: 'Security and compliance', items: 'Access control, authentication (MFA, OAuth), UK GDPR, DPIAs, payments (Stripe), automated testing' },
-  { id: 'product', name: 'Product and growth', items: 'Product specification, pricing, investor and board communication, SEO and AI search, brand strategy' },
+  {
+    id: 'frontend',
+    name: 'Frontend and mobile',
+    items:
+      'React, Next.js, TypeScript, Tailwind CSS, cross-platform iOS and Android, App Store and Google Play releases',
+  },
+  {
+    id: 'backend',
+    name: 'Backend and data',
+    items: 'PostgreSQL, REST APIs, serverless and edge functions, webhooks, job queues and scheduling',
+  },
+  {
+    id: 'cloud',
+    name: 'Cloud and delivery',
+    items: 'AWS, Cloudflare, CI/CD with GitHub Actions, release management, backups and recovery',
+  },
+  {
+    id: 'ai',
+    name: 'AI and ML',
+    items:
+      'LLM application development, AI agents and tool use, Model Context Protocol, PyTorch, scikit-learn, computer vision, NLP',
+  },
+  {
+    id: 'security',
+    name: 'Security and compliance',
+    items: 'Access control, authentication (MFA, OAuth), UK GDPR, DPIAs, payments (Stripe), automated testing',
+  },
+  {
+    id: 'product',
+    name: 'Product and growth',
+    items: 'Product specification, pricing, investor and board communication, SEO and AI search, brand strategy',
+  },
 ];
 
 export const LANGUAGES = 'English (fluent), Arabic (fluent), Spanish (conversational)';

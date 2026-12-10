@@ -107,7 +107,8 @@ function compile(gl: WebGLRenderingContext, type: number, source: string): WebGL
   if (shader === null) throw new Error('ink: createShader failed');
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(`ink: ${gl.getShaderInfoLog(shader) ?? 'compile failed'}`);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+    throw new Error(`ink: ${gl.getShaderInfoLog(shader) ?? 'compile failed'}`);
   return shader;
 }
 
@@ -120,7 +121,12 @@ export interface InkHandle {
  * unavailable: the CSS paper behind the canvas is the designed fallback, not an error.
  */
 export function startInk(canvas: HTMLCanvasElement, reduced: boolean): InkHandle | null {
-  const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false, alpha: true, powerPreference: 'low-power' });
+  const gl = canvas.getContext('webgl', {
+    premultipliedAlpha: true,
+    antialias: false,
+    alpha: true,
+    powerPreference: 'low-power',
+  });
   if (gl === null) return null;
   /* A software renderer would run the shader on the CPU; the plain paper is the better experience there */
   const info = gl.getExtension('WEBGL_debug_renderer_info');
@@ -135,7 +141,8 @@ export function startInk(canvas: HTMLCanvasElement, reduced: boolean): InkHandle
   gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERT));
   gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAG));
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(`ink: ${gl.getProgramInfoLog(program) ?? 'link failed'}`);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS))
+    throw new Error(`ink: ${gl.getProgramInfoLog(program) ?? 'link failed'}`);
   gl.useProgram(program);
 
   const buffer = gl.createBuffer();

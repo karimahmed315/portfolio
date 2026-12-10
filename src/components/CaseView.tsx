@@ -24,7 +24,12 @@ export function CaseView({ id, onClose }: { id: string; onClose: () => void }) {
   }, [onClose]);
 
   return (
-    <dialog ref={dialog} className="case" aria-labelledby="case-title" onClick={(e) => e.target === e.currentTarget && onClose()}>
+    <dialog
+      ref={dialog}
+      className="case"
+      aria-labelledby="case-title"
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+    >
       <div className="case__in">
         <header className="case__head">
           <h2 id="case-title">{plate.title}</h2>

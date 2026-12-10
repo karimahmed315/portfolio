@@ -94,7 +94,13 @@ export function Hero({ lens, setLens, theme, goTo }: Props) {
           </p>
           <div className="lenses" role="radiogroup" aria-labelledby="lens-q">
             {LENSES.map((l) => (
-              <button key={l.id} role="radio" aria-checked={lens.id === l.id} className="lens" onClick={() => setLens(l.id)}>
+              <button
+                key={l.id}
+                role="radio"
+                aria-checked={lens.id === l.id}
+                className="lens"
+                onClick={() => setLens(l.id)}
+              >
                 <strong>{l.name}</strong>
                 <span>{l.blurb}</span>
               </button>
