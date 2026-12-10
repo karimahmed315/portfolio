@@ -14,13 +14,24 @@ for (const name of ['LENSES', 'ROOMS', 'PLATES', 'STORIES', 'GROWTH', 'FOUNDATIO
 
 // Essential public facts and proof URLs
 const expected = [
-  '99 Data Rooms', 'https://99datarooms.com', 'Launch500', 'https://launch500.com',
+  '99 Data Rooms',
+  'https://99datarooms.com',
+  'Launch500',
+  'https://launch500.com',
   'https://apps.apple.com/gb/app/99-app-uk/id6763329010',
   'https://play.google.com/store/apps/details?id=com.app99.app',
-  'https://launchbuff.com/tournaments/7', 'https://registry.modelcontextprotocol.io',
-  'https://99app.co.uk', 'https://99app-demo-prototype.99ft.workers.dev',
-  'https://github.com/karimahmed315', 'https://sortmysamples.netlify.app', 'https://www.instagram.com/99appuk/',
-  '86.25', '6,264', '1,550+', 'University of Nottingham', 'Taco Bell',
+  'https://launchbuff.com/tournaments/7',
+  'https://registry.modelcontextprotocol.io',
+  'https://99app.co.uk',
+  'https://99app-demo-prototype.99ft.workers.dev',
+  'https://github.com/karimahmed315',
+  'https://sortmysamples.netlify.app',
+  'https://www.instagram.com/99appuk/',
+  '86.25',
+  '6,264',
+  '1,550+',
+  'University of Nottingham',
+  'Taco Bell',
   'LaunchBuff Tournament #7 Champion (community vote of 32)',
   'Mohamed built the first Zakat and screening engines',
   'The CEO built the first prototype.',
@@ -30,11 +41,17 @@ for (const kw of expected) assert(dataRaw.includes(kw), `missing essential fact/
 for (const kw of ['52,714', '109', '99.8%']) assert(methodRaw.includes(kw), `How I work is missing "${kw}"`);
 
 // Three lenses; every ordering names real items exactly once
-const lensIds = [...dataRaw.matchAll(/id: '(engineering|product|operations)',\n {4}name:/g)].map((m) => m[1]);
+const lensStart = dataRaw.indexOf('export const LENSES');
+assert(lensStart !== -1, 'LENSES export not found in portfolioData.ts');
+const lensBlock = dataRaw.slice(lensStart, dataRaw.indexOf('\n];', lensStart));
+const lensIds = [...lensBlock.matchAll(/id: '(engineering|product|operations)',\s*name:/g)].map((m) => m[1]);
 assert.deepStrictEqual([...lensIds].sort(), ['engineering', 'operations', 'product'], 'expected exactly three lenses');
 const sameSet = (field, ids) => {
   for (const m of dataRaw.matchAll(new RegExp(`${field}: \\[([^\\]]+)\\]`, 'g'))) {
-    const got = m[1].split(',').map((x) => x.trim().replace(/'/g, '')).sort();
+    const got = m[1]
+      .split(',')
+      .map((x) => x.trim().replace(/'/g, ''))
+      .sort();
     assert.deepStrictEqual(got, [...ids].sort(), `${field} must list each item once: ${m[1]}`);
   }
 };
@@ -49,21 +66,43 @@ assert(assets.length === 6, `expected 2 CV PDFs and 4 previews, found ${assets.l
 for (const f of assets) assert(fs.existsSync(`public${f}`), `missing public${f}`);
 for (const m of dataRaw.matchAll(/(?:desk|phone)\('([^']+)'/g)) {
   const widths = m[0].startsWith('desk') ? [800, 1600] : [360, 600];
-  for (const w of widths) assert(fs.existsSync(`public/shots/${m[1]}-${w}.webp`), `missing public/shots/${m[1]}-${w}.webp`);
+  for (const w of widths)
+    assert(fs.existsSync(`public/shots/${m[1]}-${w}.webp`), `missing public/shots/${m[1]}-${w}.webp`);
 }
-for (const f of ['fraunces-opsz.woff2', 'inter-tight.woff2', 'inter-tight-italic.woff2']) assert(fs.existsSync(`public/fonts/${f}`), `missing font ${f}`);
+for (const f of ['fraunces-opsz.woff2', 'inter-tight.woff2', 'inter-tight-italic.woff2'])
+  assert(fs.existsSync(`public/fonts/${f}`), `missing font ${f}`);
 
 // Hard content rules: scan everything shipped to the browser for forbidden claims
 const forbidden = [
-  /\bfounding\b/i, /\bCTO\b/, /founder-level/i, /\bsalary\b/i, /\bequity\b/i, /\bvisa\b/i, /volunteer/i, /unpaid/i,
-  /\brevenue\b/i, /\bshares?\b.*\boptions\b/i, /Companies House/i, /\bI won\b/i, /hand-?wrote|hand-?coded/i,
-  /99ecosystemevidencedossier/i, /£\s?\d/,
+  /\bfounding\b/i,
+  /\bCTO\b/,
+  /founder-level/i,
+  /\bsalary\b/i,
+  /\bequity\b/i,
+  /\bvisa\b/i,
+  /volunteer/i,
+  /unpaid/i,
+  /\brevenue\b/i,
+  /\bshares?\b.*\boptions\b/i,
+  /Companies House/i,
+  /\bI won\b/i,
+  /hand-?wrote|hand-?coded/i,
+  /99ecosystemevidencedossier/i,
+  /£\s?\d/,
   // The work is described by its outcomes, not by its tooling
-  /agent lanes?/i, /parallel AI agents/i, /multi-agent orchestration/i, /AI agents behind/i,
+  /agent lanes?/i,
+  /parallel AI agents/i,
+  /multi-agent orchestration/i,
+  /AI agents behind/i,
   /\bthe 99 App\b/,
 ];
 const shipped = [];
-const walk = (d) => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : shipped.push(p); } };
+const walk = (d) => {
+  for (const f of fs.readdirSync(d)) {
+    const p = path.join(d, f);
+    fs.statSync(p).isDirectory() ? walk(p) : shipped.push(p);
+  }
+};
 walk('src');
 shipped.push('index.html');
 for (const f of shipped) {
@@ -79,10 +118,20 @@ assert.strictEqual(orFallback(''), '');
 assert.strictEqual(orFallback(null), 'fallback');
 
 console.log('[verify] Stage 2: strict TypeScript (tsc --noEmit)');
-try { execSync('npx tsc --noEmit', { stdio: 'inherit' }); } catch { console.error('Stage 2 failed'); process.exit(1); }
+try {
+  execSync('npx tsc --noEmit', { stdio: 'inherit' });
+} catch {
+  console.error('Stage 2 failed');
+  process.exit(1);
+}
 
 console.log('[verify] Stage 3: production build with prerender (npm run build)');
-try { execSync('npm run build', { stdio: 'inherit' }); } catch { console.error('Stage 3 failed'); process.exit(1); }
+try {
+  execSync('npm run build', { stdio: 'inherit' });
+} catch {
+  console.error('Stage 3 failed');
+  process.exit(1);
+}
 const built = fs.readFileSync('dist/index.html', 'utf-8');
 for (const kw of ['Karim Abdou', 'In production', 'How I work', 'Take it home']) {
   assert(built.includes(kw), `prerendered dist/index.html is missing "${kw}"`);
