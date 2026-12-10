@@ -30,7 +30,7 @@ for (const kw of expected) assert(dataRaw.includes(kw), `missing essential fact/
 for (const kw of ['52,714', '109', '99.8%']) assert(methodRaw.includes(kw), `How I work is missing "${kw}"`);
 
 // Three lenses; every ordering names real items exactly once
-const lensIds = [...dataRaw.matchAll(/id: '(engineering|product|operations)',\n    name:/g)].map((m) => m[1]);
+const lensIds = [...dataRaw.matchAll(/id: '(engineering|product|operations)',\n {4}name:/g)].map((m) => m[1]);
 assert.deepStrictEqual([...lensIds].sort(), ['engineering', 'operations', 'product'], 'expected exactly three lenses');
 const sameSet = (field, ids) => {
   for (const m of dataRaw.matchAll(new RegExp(`${field}: \\[([^\\]]+)\\]`, 'g'))) {
