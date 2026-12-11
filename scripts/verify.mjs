@@ -104,6 +104,14 @@ console.log(
   `   ok: ${expected.length} facts, ${forbidden.length} rules over ${shipped.length} files, ${assetRefs.size} assets`,
 );
 
+// The public CVs never carry a phone number. RenderCV always links a phone as an uncompressed tel: URI, so its absence
+// in the raw bytes is a dependency-free check; the number itself is searched for too.
+for (const f of fs.readdirSync('public/cv').filter((n) => n.endsWith('.pdf'))) {
+  const raw = fs.readFileSync(`public/cv/${f}`).toString('latin1');
+  assert(!/tel:|7470\s?163328/.test(raw), `public/cv/${f} contains a phone number; publish the public edition`);
+}
+console.log('   ok: public CVs carry no phone number');
+
 // Zero must stay a valid value (no falsy fallbacks)
 const orFallback = (v) => v ?? 'fallback';
 assert.strictEqual(orFallback(0), 0);
