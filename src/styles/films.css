@@ -1,0 +1,250 @@
+/* Chapter 6: three short films. The Frame walks a change through each step; then every step opens on click. */
+
+.films {
+  display: grid;
+  gap: clamp(20px, 3vw, 36px);
+  margin-top: clamp(12px, 3vh, 32px);
+}
+.film {
+  position: relative;
+  display: grid;
+  gap: clamp(20px, 3vw, 32px);
+  padding: clamp(22px, 4vw, 48px);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.film-head {
+  font-size: 14px;
+  color: var(--muted);
+}
+.film-title {
+  font-family: var(--display);
+  font-size: clamp(28px, 4.2vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  margin-top: -12px;
+}
+.steps {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: start;
+  padding-block: 6px;
+}
+.track-line {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: calc(6px + 10px + 11px);
+  height: 1px;
+  background: rgb(var(--fg-rgb) / 0.18);
+  transform-origin: 0 50%;
+}
+.step {
+  all: unset;
+  justify-self: center;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.step:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.step .node {
+  width: 22px;
+  height: 22px;
+  translate: none;
+  background: var(--bg);
+}
+.step .node::after {
+  inset: 6px;
+}
+.step.done .node {
+  box-shadow:
+    inset 0 0 0 1.5px var(--accent),
+    0 0 18px color-mix(in oklab, var(--accent) 35%, transparent);
+}
+.step.done .node::after {
+  transform: scale(1);
+}
+.lab {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: center;
+  transition: color 0.45s;
+}
+.step.done .lab,
+.step[aria-selected='true'] .lab {
+  color: rgb(var(--fg-rgb));
+}
+.fframe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 80px;
+  height: 70px;
+  pointer-events: none;
+  opacity: 0;
+}
+.detail {
+  min-height: 4.4em;
+  max-width: 62ch;
+  justify-self: center;
+  text-align: center;
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 1.5;
+  color: rgb(var(--fg-rgb) / 0.84);
+}
+.detail b {
+  color: rgb(var(--fg-rgb));
+  font-weight: 600;
+}
+.detail .cnt {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: right;
+  color: rgb(var(--fg-rgb));
+  font-weight: 600;
+}
+.ticks,
+.nights {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 26px;
+}
+.nights {
+  gap: 4px;
+  height: 28px;
+}
+.rframe {
+  position: absolute;
+  top: -7px;
+  bottom: -7px;
+  left: 0;
+  width: 24px;
+  opacity: 0;
+  pointer-events: none;
+}
+.switches {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px 20px;
+}
+.switches li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 15px;
+  color: var(--muted);
+  transition: color 0.4s;
+}
+.switches li.on {
+  color: rgb(var(--fg-rgb));
+}
+.sw {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgb(var(--fg-rgb) / 0.16);
+  transition: background-color 0.45s var(--ease-out);
+}
+.sw::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgb(var(--fg-rgb));
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+  transition: transform 0.45s var(--ease-out);
+}
+.on > .sw {
+  background: var(--accent);
+}
+.on > .sw::after {
+  transform: translateX(16px);
+}
+.film-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.film-foot .note {
+  font-size: 14px;
+  color: var(--muted);
+}
+.replay {
+  font: 500 14px/1 var(--sans);
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+.replay:hover {
+  border-color: color-mix(in oklab, var(--accent) 55%, var(--line));
+}
+.hiring {
+  max-width: 62ch;
+  color: rgb(var(--fg-rgb) / 0.8);
+  margin-top: clamp(8px, 2vh, 20px);
+}
+
+@media (max-width: 620px) {
+  .film {
+    border-radius: 16px;
+    padding-inline: 20px;
+  }
+  .steps {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    justify-items: start;
+    row-gap: 4px;
+  }
+  .step {
+    justify-self: start;
+    grid-template-columns: 22px auto;
+    justify-items: start;
+    align-items: center;
+    gap: 14px;
+  }
+  .track-line {
+    left: calc(14px + 11px);
+    right: auto;
+    top: 30px;
+    bottom: 30px;
+    width: 1px;
+    height: auto;
+    transform-origin: 50% 0;
+  }
+  .detail {
+    text-align: left;
+    justify-self: start;
+  }
+  .ticks {
+    gap: 1px;
+  }
+  .nights {
+    gap: 2px;
+  }
+}

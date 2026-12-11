@@ -1,0 +1,147 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 72px;
+}
+
+body {
+  margin: 0;
+  background: transparent;
+  color: rgb(var(--fg-rgb));
+  font: 400 17px/1.6 var(--sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  font-weight: 600;
+}
+p {
+  text-wrap: pretty;
+}
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in oklab, var(--accent) 70%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.25s;
+}
+a:hover {
+  text-decoration-color: var(--accent);
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+::selection {
+  background: var(--sel-bg);
+  color: var(--sel-fg);
+  text-shadow: none;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skiplink {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--bg);
+  transform: translateY(-160%);
+  transition: transform 0.25s var(--ease-out);
+}
+.skiplink:focus-visible {
+  transform: none;
+}
+
+/* The liquid metal: one fixed canvas behind the whole film. The glow is the fallback when WebGL is unavailable. */
+.metal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100lvh;
+  z-index: -2;
+  pointer-events: none;
+}
+.glow {
+  position: fixed;
+  inset: -20%;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 50% at 16% 86%, color-mix(in oklab, var(--accent) 34%, transparent), transparent 70%),
+    radial-gradient(40% 48% at 88% 10%, color-mix(in oklab, var(--violet) 40%, transparent), transparent 72%);
+}
+.has-metal .glow {
+  display: none;
+}
+
+/* A change of theme is a change of light: colours ease across, nothing wipes or jumps */
+.theming,
+.theming *:not(.metal) {
+  transition:
+    color 0.6s var(--ease-io),
+    background-color 0.6s var(--ease-io),
+    border-color 0.6s var(--ease-io),
+    fill 0.6s var(--ease-io),
+    stroke 0.6s var(--ease-io) !important;
+}
+.theming .chrome,
+.theming .chrome * {
+  transition-delay: 0.1s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

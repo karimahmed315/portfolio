@@ -1,0 +1,73 @@
+/* Two lights on one metal. Dark is Karim's own palette; light is the same family in daylight (plum ink on pearl). */
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/fonts/instrument-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  src: url('/fonts/hanken-grotesk.woff2') format('woff2');
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+:root {
+  --bg: #08070c;
+  --fg-rgb: 241 232 242;
+  --muted: #a093a6;
+  --line: rgb(241 232 242 / 0.14);
+  --accent: #13f0ff;
+  --violet: #c86bd9;
+  --surface: rgb(18 17 24 / 0.72);
+  --glass: 0.16;
+  --pi: linear-gradient(160deg, #fff6ff 0%, #fbe2ff 38%, #c98bc0 66%, #783068 100%);
+  --sel-bg: #fbe2ff;
+  --sel-fg: #2a1030;
+  --scrim: rgb(8 7 12 / 0.86);
+
+  --sans: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --display: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  --w-from: 400;
+  --w-rest: 620;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-io: cubic-bezier(0.4, 0, 0.2, 1);
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --bg: #f5eef6;
+    --fg-rgb: 38 22 42;
+    --muted: #64506a;
+    --line: rgb(38 22 42 / 0.14);
+    --accent: #0794b3;
+    --violet: #b058c4;
+    --surface: rgb(250 244 250 / 0.74);
+    --glass: 0.62;
+    --pi: linear-gradient(160deg, #c46fd0 0%, #8a3a7a 55%, #3d1735 100%);
+    --sel-bg: #783068;
+    --sel-fg: #fff6fc;
+    --scrim: rgb(245 238 246 / 0.88);
+    color-scheme: light;
+  }
+}
+
+:root[data-theme='light'] {
+  --bg: #f5eef6;
+  --fg-rgb: 38 22 42;
+  --muted: #64506a;
+  --line: rgb(38 22 42 / 0.14);
+  --accent: #0794b3;
+  --violet: #b058c4;
+  --surface: rgb(250 244 250 / 0.74);
+  --glass: 0.62;
+  --pi: linear-gradient(160deg, #c46fd0 0%, #8a3a7a 55%, #3d1735 100%);
+  --sel-bg: #783068;
+  --sel-fg: #fff6fc;
+  --scrim: rgb(245 238 246 / 0.88);
+  color-scheme: light;
+}

@@ -1,0 +1,131 @@
+/* The cursor, for fine pointers with motion allowed: an exact dot that is always where the pointer is, a light
+   Frame that frames compact controls, a caret over text, and a cube over the word "prototype". */
+
+#cur,
+#pt,
+#cube {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  display: none;
+  will-change: transform;
+}
+.has-cursor #cur,
+.has-cursor #pt,
+.has-cursor #cube {
+  display: block;
+}
+.has-cursor body,
+.has-cursor body * {
+  cursor: none !important;
+}
+#cur {
+  width: 18px;
+  height: 18px;
+  z-index: 2147483000;
+  --c: 6px;
+}
+#cur i {
+  position: absolute;
+  width: var(--c);
+  height: var(--c);
+  border: 0 solid #fff;
+}
+#cur i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+#cur i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+#cur i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+#cur i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+#pt {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 4px;
+  background: #fff;
+  z-index: 2147483001;
+  opacity: 0;
+  transition:
+    width 0.18s var(--ease-out),
+    height 0.18s var(--ease-out),
+    margin 0.18s var(--ease-out),
+    border-radius 0.18s;
+}
+#pt.text {
+  width: 2px;
+  height: var(--ch, 22px);
+  margin: calc(var(--ch, 22px) / -2) 0 0 -1px;
+  border-radius: 1px;
+  animation: blink 1.05s steps(1) infinite 0.45s;
+}
+#pt.press {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+#cube {
+  width: 24px;
+  height: 24px;
+  z-index: 2147483000;
+  perspective: 220px;
+}
+#cube .cb {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  --z: 0px;
+  --side: 0;
+}
+#cube i {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid #fff;
+  background: rgb(255 255 255 / 0.05);
+}
+#cube .f1 {
+  transform: translateZ(var(--z));
+}
+#cube .f2 {
+  transform: rotateY(180deg) translateZ(var(--z));
+}
+#cube .f3 {
+  transform: rotateY(90deg) translateZ(var(--z));
+  opacity: var(--side);
+}
+#cube .f4 {
+  transform: rotateY(-90deg) translateZ(var(--z));
+  opacity: var(--side);
+}
+#cube .f5 {
+  transform: rotateX(90deg) translateZ(var(--z));
+  opacity: var(--side);
+}
+#cube .f6 {
+  transform: rotateX(-90deg) translateZ(var(--z));
+  opacity: var(--side);
+}

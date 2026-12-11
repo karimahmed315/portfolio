@@ -1,0 +1,231 @@
+/* Chapter 0, the opening. The stage fills the viewport; the scene is composed in a 16:9 set (10:18.5 on phones)
+   so devices and type keep their places at any size. Positions are in container units of the set. */
+
+.stage {
+  position: relative;
+  height: 100svh;
+  min-height: 520px;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+}
+.set {
+  position: relative;
+  width: min(100%, calc(100svh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+}
+
+.frame {
+  position: absolute;
+  top: 4.5%;
+  bottom: 4.5%;
+  left: 2.6%;
+  right: 2.6%;
+  pointer-events: none;
+  z-index: 5;
+}
+.frame i {
+  position: absolute;
+  width: clamp(10px, 1.5vw, 22px);
+  height: clamp(10px, 1.5vw, 22px);
+  border: 0 solid rgb(var(--fg-rgb) / 0.9);
+}
+.frame i:nth-child(1),
+.fframe b:nth-child(1),
+.sframe b:nth-child(1),
+.rframe b:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+.frame i:nth-child(2),
+.fframe b:nth-child(2),
+.sframe b:nth-child(2),
+.rframe b:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+.frame i:nth-child(3),
+.fframe b:nth-child(3),
+.sframe b:nth-child(3),
+.rframe b:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+.frame i:nth-child(4),
+.fframe b:nth-child(4),
+.sframe b:nth-child(4),
+.rframe b:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+.caret {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  --caret-h: clamp(28px, 4.6vw, 64px);
+  width: 2px;
+  height: var(--caret-h);
+  margin: calc(var(--caret-h) / -2) 0 0 -1px;
+  background: rgb(var(--fg-rgb));
+  opacity: 0;
+  z-index: 6;
+}
+
+.dev {
+  position: absolute;
+}
+.float {
+  will-change: transform;
+}
+.dev-dr {
+  left: 42cqw;
+  top: 8.5cqw;
+  width: 36cqw;
+  z-index: 2;
+}
+.dev-l5 {
+  left: 61cqw;
+  top: 5cqw;
+  width: 27cqw;
+  z-index: 1;
+}
+.dev-ph {
+  left: 79cqw;
+  top: 20cqw;
+  width: 10.5cqw;
+  z-index: 3;
+}
+.devimg {
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 28px 36px rgb(0 0 0 / 0.42)) drop-shadow(0 6px 10px rgb(0 0 0 / 0.25));
+}
+
+.name {
+  position: absolute;
+  left: 6cqw;
+  top: 15cqw;
+  font-family: var(--display);
+  font-size: 8.4cqw;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-weight: normal;
+  z-index: 4;
+}
+.name .word {
+  display: block;
+  white-space: nowrap;
+}
+.name .ch {
+  display: inline-block;
+  font-variation-settings: 'wght' var(--w, var(--w-rest));
+}
+.line {
+  position: absolute;
+  left: 6.2cqw;
+  top: 35cqw;
+  width: 34cqw;
+  font-size: max(14px, 1.6cqw);
+  line-height: 1.38;
+  color: rgb(var(--fg-rgb) / 0.86);
+  z-index: 4;
+}
+.line .l1,
+.line .l2 {
+  display: block;
+}
+.line .l1 {
+  font-size: 1.32em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgb(var(--fg-rgb));
+}
+.line .l2 {
+  margin-top: 0.6em;
+  color: rgb(var(--fg-rgb) / 0.74);
+}
+.line .ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.line .li {
+  display: block;
+}
+.proto {
+  position: relative;
+  display: inline-block;
+}
+.proto::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.02em;
+  height: 1px;
+  background: color-mix(in oklab, var(--accent) 70%, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out);
+}
+.proto:hover::after {
+  transform: scaleX(1);
+}
+
+/* Before the opening plays, the stage and chrome wait unseen (the inline script in index.html sets .arming) */
+.arming .stage .set > *,
+.arming .stage .frame,
+.arming [data-chrome] {
+  visibility: hidden;
+}
+
+@media (max-width: 620px) {
+  .set {
+    width: min(100%, calc(100svh * 10 / 18.5));
+    aspect-ratio: 10 / 18.5;
+  }
+  .frame {
+    top: 3%;
+    bottom: 3%;
+    left: 3.5%;
+    right: 3.5%;
+  }
+  .dev-l5 {
+    left: 44cqw;
+    top: 17cqw;
+    width: 44cqw;
+  }
+  .dev-dr {
+    left: 6cqw;
+    top: 20cqw;
+    width: 64cqw;
+  }
+  .dev-ph {
+    left: 70cqw;
+    top: 38cqw;
+    width: 22cqw;
+  }
+  .name {
+    left: 6cqw;
+    top: 96cqw;
+    font-size: 14.5cqw;
+  }
+  .line {
+    left: 6.2cqw;
+    top: 126cqw;
+    width: 88cqw;
+    font-size: 3.9cqw;
+  }
+}

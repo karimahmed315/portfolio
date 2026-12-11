@@ -1,77 +1,53 @@
 // scripts/verify.mjs
-// Deterministic verification gate: domain invariants, content rules, typecheck, production build.
+// Deterministic verification gate: content rules, assets, typecheck, production build, shipped-bundle budget.
 import assert from 'node:assert';
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 
-console.log('[verify] Stage 1: domain invariants and content rules');
+const read = (f) => fs.readFileSync(f, 'utf-8');
+const walk = (d, out = []) => {
+  for (const f of fs.readdirSync(d)) {
+    const p = path.join(d, f);
+    if (fs.statSync(p).isDirectory()) walk(p, out);
+    else out.push(p);
+  }
+  return out;
+};
 
-const dataRaw = fs.readFileSync('src/data/portfolioData.ts', 'utf-8');
-for (const name of ['LENSES', 'ROOMS', 'PLATES', 'STORIES', 'GROWTH', 'FOUNDATIONS', 'SKILLS', 'CV']) {
-  assert(dataRaw.includes(`export const ${name}`), `src/data/portfolioData.ts missing export ${name}`);
-}
+console.log('[verify] Stage 1: content, facts and assets');
+const content = walk('src/content')
+  .map((f) => read(f))
+  .join('\n');
 
-// Essential public facts and proof URLs
+// Essential public facts and proof URLs the film must carry
 const expected = [
-  '99 Data Rooms',
+  'Anyone can build a prototype now.',
+  'My work is what comes after: shipping it, securing it, getting it found and keeping it running.',
   'https://99datarooms.com',
-  'Launch500',
-  'https://launch500.com',
+  'https://registry.modelcontextprotocol.io',
+  'https://launchbuff.com/tournaments/7',
   'https://apps.apple.com/gb/app/99-app-uk/id6763329010',
   'https://play.google.com/store/apps/details?id=com.app99.app',
-  'https://launchbuff.com/tournaments/7',
-  'https://registry.modelcontextprotocol.io',
   'https://99app.co.uk',
-  'https://github.com/karimahmed315',
-  'https://sortmysamples.netlify.app',
+  'https://launch500.com',
   'https://www.instagram.com/99appuk/',
+  'https://sortmysamples.netlify.app',
+  'https://github.com/karimahmed315',
+  '29 July 2026',
+  '16 June 2026',
+  'before: 52714',
+  'after: 109',
+  '99.8%',
+  'RELEASES = 87',
   '86.25',
-  '6,264',
-  '1,550+',
   'University of Nottingham',
-  'Taco Bell',
-  'LaunchBuff Tournament #7 Champion (community vote of 32)',
-  'Mohamed built the first Zakat and screening engines',
-  'The CEO built the first prototype.',
+  'Working towards Cyber Essentials',
 ];
-const methodRaw = fs.readFileSync('src/components/Method.tsx', 'utf-8');
-for (const kw of expected) assert(dataRaw.includes(kw), `missing essential fact/URL: "${kw}"`);
-for (const kw of ['52,714', '109', '99.8%']) assert(methodRaw.includes(kw), `How I work is missing "${kw}"`);
+for (const kw of expected) assert(content.includes(kw), `src/content is missing "${kw}"`);
 
-// Three lenses; every ordering names real items exactly once
-const lensStart = dataRaw.indexOf('export const LENSES');
-assert(lensStart !== -1, 'LENSES export not found in portfolioData.ts');
-const lensBlock = dataRaw.slice(lensStart, dataRaw.indexOf('\n];', lensStart));
-const lensIds = [...lensBlock.matchAll(/id: '(engineering|product|operations)',\s*name:/g)].map((m) => m[1]);
-assert.deepStrictEqual([...lensIds].sort(), ['engineering', 'operations', 'product'], 'expected exactly three lenses');
-const sameSet = (field, ids) => {
-  for (const m of dataRaw.matchAll(new RegExp(`${field}: \\[([^\\]]+)\\]`, 'g'))) {
-    const got = m[1]
-      .split(',')
-      .map((x) => x.trim().replace(/'/g, ''))
-      .sort();
-    assert.deepStrictEqual(got, [...ids].sort(), `${field} must list each item once: ${m[1]}`);
-  }
-};
-sameSet('plateOrder', ['data-rooms', 'app', 'launch500']);
-sameSet('storyOrder', ['measure', 'proof', 'review', 'pace']);
-sameSet('growthOrder', ['social', 'search', 'documents', 'tacobell']);
-sameSet('skillOrder', ['frontend', 'backend', 'cloud', 'ai', 'security', 'product']);
-
-// Every published asset the page points at exists
-const assets = [...dataRaw.matchAll(/'(\/cv\/[^']+\.(?:pdf|webp))'/g)].map((m) => m[1]);
-assert(assets.length === 6, `expected 2 CV PDFs and 4 previews, found ${assets.length}`);
-for (const f of assets) assert(fs.existsSync(`public${f}`), `missing public${f}`);
-for (const m of dataRaw.matchAll(/(?:desk|phone)\('([^']+)'/g)) {
-  const widths = m[0].startsWith('desk') ? [800, 1600] : [360, 600];
-  for (const w of widths)
-    assert(fs.existsSync(`public/shots/${m[1]}-${w}.webp`), `missing public/shots/${m[1]}-${w}.webp`);
-}
-for (const f of ['fraunces-opsz.woff2', 'inter-tight.woff2', 'inter-tight-italic.woff2'])
-  assert(fs.existsSync(`public/fonts/${f}`), `missing font ${f}`);
-
-// Hard content rules: scan everything shipped to the browser for forbidden claims
+// Hard content rules, scanned across everything that ships to the browser
 const forbidden = [
   /\bfounding\b/i,
   /\bCTO\b/,
@@ -82,39 +58,56 @@ const forbidden = [
   /volunteer/i,
   /unpaid/i,
   /\brevenue\b/i,
-  /\bshares?\b.*\boptions\b/i,
   /Companies House/i,
   /\bI won\b/i,
-  /hand-?wrote|hand-?coded/i,
   /99ecosystemevidencedossier/i,
   /£\s?\d/,
-  // The work is described by its outcomes, not by its tooling
+  /—/, // no em dashes in copy
+  // Show the system, not the tools that wrote the code
+  /\bClaude\b/,
+  /AI agents? (wrote|built|ship)/i,
   /agent lanes?/i,
-  /parallel AI agents/i,
-  /multi-agent orchestration/i,
-  /AI agents behind/i,
+  /multi-agent/i,
   /\bthe 99 App\b/,
+  // Only one volume figure is public: 87 production releases
+  /1,272|pull requests merged|merged pull requests/i,
+  /13,951|\bcommits\b/i,
+  /\bcertified\b/i,
+  // Absolute traffic figures are 99 Developers' to publish
+  /77,648|26,713|10,196|5,619|\b471 clicks/,
+  // Never the 99 App demo
+  /demo\.99app|99app\.co\.uk\/demo/i,
 ];
-const shipped = [];
-const walk = (d) => {
-  for (const f of fs.readdirSync(d)) {
-    const p = path.join(d, f);
-    fs.statSync(p).isDirectory() ? walk(p) : shipped.push(p);
-  }
-};
-walk('src');
-shipped.push('index.html');
+const shipped = [...walk('src'), 'index.html'];
 for (const f of shipped) {
-  const text = fs.readFileSync(f, 'utf-8');
+  const text = read(f);
   for (const re of forbidden) assert(!re.test(text), `forbidden content ${re} found in ${f}`);
 }
-console.log('   ok: data, lenses, assets and content rules');
+
+// Every asset the page points at exists
+const assetRefs = new Set();
+for (const f of walk('src')) {
+  for (const m of read(f).matchAll(/'(\/(?:devices|shots|fonts|cv)\/[^']+)'/g)) assetRefs.add(m[1]);
+}
+const expand = (ref) =>
+  /\.(webp|pdf|woff2)$/.test(ref)
+    ? [ref]
+    : ref.includes('iphone')
+      ? [`${ref}-280.webp`, `${ref}-560.webp`]
+      : ref.includes('staff-console')
+        ? [`${ref}-800.webp`, `${ref}-1600.webp`]
+        : [`${ref}-700.webp`, `${ref}-1400.webp`];
+for (const ref of assetRefs) for (const f of expand(ref)) assert(fs.existsSync(`public${f}`), `missing public${f}`);
+for (const f of ['instrument-sans.woff2', 'hanken-grotesk.woff2', 'OFL-InstrumentSans.txt', 'OFL-HankenGrotesk.txt'])
+  assert(fs.existsSync(`public/fonts/${f}`), `missing font file ${f}`);
+console.log(
+  `   ok: ${expected.length} facts, ${forbidden.length} rules over ${shipped.length} files, ${assetRefs.size} assets`,
+);
 
 // Zero must stay a valid value (no falsy fallbacks)
 const orFallback = (v) => v ?? 'fallback';
 assert.strictEqual(orFallback(0), 0);
 assert.strictEqual(orFallback(''), '');
-assert.strictEqual(orFallback(null), 'fallback');
 
 console.log('[verify] Stage 2: strict TypeScript (tsc --noEmit)');
 try {
@@ -131,9 +124,29 @@ try {
   console.error('Stage 3 failed');
   process.exit(1);
 }
-const built = fs.readFileSync('dist/index.html', 'utf-8');
-for (const kw of ['Karim Abdou', 'In production', 'How I work', 'Take it home']) {
+const built = read('dist/index.html');
+for (const kw of [
+  'Karim Abdou',
+  'Anyone can build a',
+  'Built from a founder’s prototype.',
+  'Approved on the third try.',
+  'Fifteen days to live payments.',
+  'Getting it found.',
+  'Prove it before it ships.',
+  'What I’d build with you.',
+]) {
   assert(built.includes(kw), `prerendered dist/index.html is missing "${kw}"`);
 }
+
+console.log('[verify] Stage 4: what ships to the browser');
+const js = walk('dist/assets').filter((f) => f.endsWith('.js'));
+const bundle = js.map((f) => read(f)).join('\n');
+assert(
+  !/react-dom|__SECRET_INTERNALS|react\.element/i.test(bundle),
+  'React reached the browser bundle; it must stay build-time only',
+);
+const gz = js.reduce((sum, f) => sum + zlib.gzipSync(fs.readFileSync(f)).length, 0);
+assert(gz <= 60 * 1024, `script budget: ${(gz / 1024).toFixed(1)} KB gzipped, over 60 KB`);
+console.log(`   ok: ${js.length} script file(s), ${(gz / 1024).toFixed(1)} KB gzipped, no React`);
 
 console.log('[verify] PASS');

@@ -1,107 +1,67 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { LENSES, ROOM_IDS } from './data/portfolioData';
-import { sectionId, useActiveSection, useLens, useReveal, useTheme } from './lib/hooks';
-import { morph, useScrollProgress } from './lib/motion';
-import { CaseView } from './components/CaseView';
-import { Foundations, Growth } from './components/Exhibits';
-import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { Method } from './components/Method';
-import { Palette } from './components/Palette';
-import { Take } from './components/Take';
-import { Walk } from './components/Walk';
-import type { LensId } from './types/portfolio';
+import { BUILD, LAUNCH, SCALE, SHIP } from './content/chapters';
+import { Chapter } from './components/Chapter';
+import { Chrome } from './components/Chrome';
+import { Epilogue, Footer } from './components/Epilogue';
+import { Run } from './components/Run';
+import { Stage } from './components/Stage';
+import { Grow } from './components/scenes/Grow';
+import { BuildScene, LaunchScene, ScaleScene, ShipScene } from './components/scenes/Scenes';
 
-const SECTION_IDS = ['top', ...ROOM_IDS.map((r) => sectionId(r)), 'take'];
-
-export const App: React.FC = () => {
-  const { lens: lensId, initialRoom, setLens, goTo } = useLens();
-  const { theme, toggle } = useTheme();
-  const [palette, setPalette] = useState(false);
-  const [openCase, setOpenCase] = useState<string | null>(null);
-  const returnFocus = useRef<HTMLElement | null>(null);
-  const lens = LENSES.find((l) => l.id === lensId);
-  if (lens === undefined) throw new Error(`App: unknown lens "${lensId}"`);
-  const active = useActiveSection(SECTION_IDS);
-  useReveal(lens.id);
-  useScrollProgress();
-  const toggleTheme = useCallback(() => morph(toggle, 'theme'), [toggle]);
-
-  /* Go to the room named in the URL hash, on load and whenever the hash names a new one */
-  useEffect(() => {
-    if (initialRoom === null) return;
-    const t = setTimeout(() => goTo(initialRoom), 60);
-    return () => clearTimeout(t);
-  }, [initialRoom, goTo]);
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-lens', lens.id);
-  }, [lens.id]);
-
-  /* The camera move: plates and statement carry view-transition names, so a lens change reshuffles them in place */
-  const chooseLens = useCallback((id: LensId) => morph(() => setLens(id), 'lens'), [setLens]);
-
-  const showCase = useCallback((id: string) => {
-    returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    morph(() => setOpenCase(id), 'case');
-  }, []);
-  const closeCase = useCallback(() => {
-    morph(() => setOpenCase(null), 'case');
-    returnFocus.current?.focus({ preventScroll: true });
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setPalette((p) => !p);
-        return;
-      }
-      if (palette || openCase !== null || e.metaKey || e.ctrlKey || e.altKey) return;
-      const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-      /* Keyboard shortcuts are repeated actions: they switch instantly, without the transition */
-      if (e.key === '1' || e.key === '2' || e.key === '3') setLens(LENSES[Number(e.key) - 1].id);
-      else if (e.key === 'd') toggle();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [palette, openCase, setLens, toggle]);
-
+/** The cursor: an exact point, a light Frame that frames controls, and the cube that "prototype" builds */
+function Cursor() {
   return (
     <>
-      <a className="skip" href="#main">
-        Skip to the work
-      </a>
-      <Header
-        lens={lens.id}
-        setLens={chooseLens}
-        active={active}
-        theme={theme}
-        toggleTheme={toggleTheme}
-        openPalette={() => setPalette(true)}
-        onHome={() => goTo('top')}
-      />
-      <main id="main">
-        <Hero lens={lens} setLens={chooseLens} theme={theme} goTo={goTo} />
-        <Walk lens={lens} open={openCase} openCase={showCase} />
-        <Method lens={lens} />
-        <Growth lens={lens} />
-        <Foundations lens={lens} />
-        <Take lens={lens} theme={theme} toggleTheme={toggleTheme} />
-      </main>
-      {openCase !== null && <CaseView id={openCase} onClose={closeCase} />}
-      <Palette
-        open={palette}
-        onClose={() => setPalette(false)}
-        setLens={chooseLens}
-        goTo={goTo}
-        toggleTheme={toggleTheme}
-        theme={theme}
-        openCase={showCase}
-      />
+      <div id="cur" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+      </div>
+      <div id="pt" aria-hidden="true" />
+      <div id="cube" aria-hidden="true">
+        <div className="cb">
+          <i className="f1" />
+          <i className="f2" />
+          <i className="f3" />
+          <i className="f4" />
+          <i className="f5" />
+          <i className="f6" />
+        </div>
+      </div>
     </>
   );
-};
+}
 
-export default App;
+/**
+ * "After the prototype": the whole site, rendered to HTML at build time (scripts/prerender.mjs).
+ * No React runs in the browser; src/motion brings the prerendered page to life.
+ */
+export default function App() {
+  return (
+    <>
+      <canvas id="metal" className="metal" aria-hidden="true" />
+      <div className="glow" aria-hidden="true" />
+      <Chrome />
+      <main>
+        <Stage />
+        <Chapter id="build" calm={0.45} {...BUILD}>
+          <BuildScene />
+        </Chapter>
+        <Chapter id="ship" calm={0.45} {...SHIP}>
+          <ShipScene />
+        </Chapter>
+        <Chapter id="launch" calm={0.45} {...LAUNCH}>
+          <LaunchScene />
+        </Chapter>
+        <Chapter id="scale" calm={0.4} {...SCALE}>
+          <ScaleScene />
+        </Chapter>
+        <Grow />
+        <Run />
+        <Epilogue />
+      </main>
+      <Footer />
+      <Cursor />
+    </>
+  );
+}
