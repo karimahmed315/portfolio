@@ -72,6 +72,8 @@
   align-items: center;
 }
 .clk b {
+  display: inline-block;
+  min-width: 5ch;
   color: rgb(var(--fg-rgb));
   font-weight: 500;
 }
@@ -360,9 +362,17 @@
     background: var(--accent);
   }
   .rail .n,
-  .rail a:not(.on) .t,
   .marker {
     display: none;
+  }
+  /* hidden from sight, never from screen readers: each segment keeps its chapter name */
+  .rail a:not(.on) .t {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
   .rail a.on .t {
     position: absolute;

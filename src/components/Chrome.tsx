@@ -19,7 +19,7 @@ export function Chrome() {
         </a>
         <div className="tools">
           <span className="clk">
-            {PERSON.city} <b data-clock>London time</b>
+            {PERSON.city} <b data-clock>--:--</b>
           </span>
           <button type="button" className="theme-btn" data-theme-toggle aria-label="Switch theme">
             Theme

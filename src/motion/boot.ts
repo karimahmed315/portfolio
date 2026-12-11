@@ -17,7 +17,8 @@ function metalOrNull(): Metal | null {
   const root = document.documentElement;
   const canvas = one<HTMLCanvasElement>('#metal');
   try {
-    const metal = createMetal(canvas, currentTheme(), () => {
+    const metal = createMetal(canvas, currentTheme(), (reason) => {
+      console.warn(`metal: ${reason}, so the CSS light is used instead`);
       canvas.style.transition = 'opacity .8s';
       canvas.style.opacity = '0';
       root.classList.remove('has-metal');

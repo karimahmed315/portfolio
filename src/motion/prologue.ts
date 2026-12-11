@@ -19,6 +19,7 @@ export interface Prologue {
 export function initPrologue(metal: Metal | null): Prologue {
   const stage = one<HTMLElement>('.stage');
   const frame = one<HTMLElement>('.frame', stage);
+  const corners = all<HTMLElement>('i', frame);
   const caret = one<HTMLElement>('.caret', stage);
   const metalCanvas = one<HTMLCanvasElement>('#metal');
   const devs = {
@@ -120,22 +121,36 @@ export function initPrologue(metal: Metal | null): Prologue {
     const s = stage.getBoundingClientRect();
     const bx = devBox(devs.dr);
     const pad = s.width * 0.035;
-    const pct = (v: number, total: number) => `${Math.max(2, (v / total) * 100).toFixed(2)}%`;
+    /* The Frame's corners move by transform, relative to where CSS puts them at rest (the stage edges). Its box never
+       changes, so the opening causes no layout shift and the motion stays on the compositor. */
+    gsap.set(corners, { clearProps: 'transform' });
+    const f = frame.getBoundingClientRect();
+    const home = { l: f.left - s.left, t: f.top - s.top, r: f.right - s.left, b: f.bottom - s.top };
+    const clampX = (v: number) => Math.max(s.width * 0.02, Math.min(s.width * 0.98, v));
+    const clampY = (v: number) => Math.max(s.height * 0.02, Math.min(s.height * 0.98, v));
     const around = {
-      top: pct(bx.t - s.top - pad, s.height),
-      bottom: pct(s.bottom - bx.b - pad, s.height),
-      left: pct(bx.l - s.left - pad, s.width),
-      right: pct(s.right - bx.r - pad, s.width),
+      l: clampX(bx.l - s.left - pad),
+      t: clampY(bx.t - s.top - pad),
+      r: clampX(bx.r - s.left + pad),
+      b: clampY(bx.b - s.top + pad),
     };
-    const edges = narrow.matches
-      ? { top: '3%', bottom: '3%', left: '3.5%', right: '3.5%' }
-      : { top: '4.5%', bottom: '4.5%', left: '2.6%', right: '2.6%' };
+    const box = { l: s.width / 2, t: s.height / 2, r: s.width / 2, b: s.height / 2 };
+    const [tlc, trc, blc, brc] = corners;
+    const paintFrame = () => {
+      if (tlc) gsap.set(tlc, { x: box.l - home.l, y: box.t - home.t });
+      if (trc) gsap.set(trc, { x: box.r - home.r, y: box.t - home.t });
+      if (blc) gsap.set(blc, { x: box.l - home.l, y: box.b - home.b });
+      if (brc) gsap.set(brc, { x: box.r - home.r, y: box.b - home.b });
+    };
 
-    gsap.set(devs.dr, { y: c.y + 60, opacity: 0 });
+    /* 0.01, not 0: invisible to the eye, but painted, so the browser records the laptop as the page's largest paint
+       when it first appears (an element first painted at 0 and revealed by a compositor fade is never recorded) */
+    gsap.set(devs.dr, { y: c.y + 60, opacity: 0.01 });
     gsap.set(chars, { '--w': from, yPercent: 60, opacity: 0 });
     gsap.set([...l1, ...l2], { yPercent: 105, opacity: 0 });
     gsap.set(chrome, { opacity: 0, y: 6 });
-    gsap.set(frame, { top: '50%', bottom: '50%', left: '50%', right: '50%', opacity: 0 });
+    paintFrame();
+    gsap.set(frame, { opacity: 0 });
     gsap.set(caret, { opacity: 1, scaleY: 1 });
     gsap.set(devs.l5, { opacity: 0, scale: 0.86, y: -12 });
     gsap.set(devs.ph, { opacity: 0, y: s.width * 0.16, rotation: 5 });
@@ -163,12 +178,23 @@ export function initPrologue(metal: Metal | null): Prologue {
       tl.to(caret, { opacity: 0, duration: 0.05, repeat: 3, yoyo: true, repeatDelay: 0.26, ease: 'none' }, 0.2)
         .to(caret, { scaleY: 0, duration: 0.2, ease: 'power2.in' })
         .addLabel('open', '<.05')
-        .to(frame, { opacity: 1, duration: 0.9, ease: 'power3.inOut', ...around }, 'open')
+        .to(frame, { opacity: 1, duration: 0.9, ease: 'power3.inOut' }, 'open')
+        .to(box, { ...around, duration: 0.9, ease: 'power3.inOut', onUpdate: paintFrame }, 'open')
         .to(devs.dr, { opacity: 1, duration: 0.8, ease: 'power1.out' }, 'open+=.2')
         .to(devs.dr, { y: 0, duration: 2.1, ease: 'power3.out' }, 'open+=.2')
         .addLabel('group', 'open+=1')
         .to(devs.dr, { x: 0, scale: 1, duration: 1.55, ease: 'power2.inOut' }, 'group')
-        .to(frame, { duration: 1.55, ease: 'power2.inOut', ...edges }, 'group')
+        .to(
+          box,
+          {
+            ...home,
+            duration: 1.55,
+            ease: 'power2.inOut',
+            onUpdate: paintFrame,
+            onComplete: () => void gsap.set(corners, { clearProps: 'transform' }),
+          },
+          'group',
+        )
         .to(metalCanvas, { opacity: 1, duration: 1.6, ease: 'power2.out' }, 'group')
         .call(
           () => {
