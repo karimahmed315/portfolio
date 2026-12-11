@@ -2,43 +2,46 @@
 
 [![CI](https://github.com/karimahmed315/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/karimahmed315/portfolio/actions/workflows/ci.yml)
 
-Source for [karimabdou.pages.dev](https://karimabdou.pages.dev): a portfolio laid out like a small exhibition, with
-rooms of work, a label on every piece, and a proof link wherever the work is public.
-React 19 prerendered to static HTML, with no UI framework and no animation library.
+Source for [karimabdou.pages.dev](https://karimabdou.pages.dev): **After the prototype**, a portfolio played as a short
+film in eight chapters. Anyone can build a prototype now; the film is about what comes after it: shipping, securing,
+getting found and keeping things running.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.webp">
-  <img alt="Portfolio home page: the name Karim Abdou set large in a serif, a one-line statement, a download button for the CV and three lenses to read the work through" src="docs/screenshot-light.webp">
+  <img alt="The opening frame: the name Karim Abdou, the line 'Anyone can build a prototype now.', and 99 Data Rooms, Launch500 and 99 App on a MacBook Pro and an iPhone over a liquid-metal background" src="docs/screenshot-light.webp">
 </picture>
 
 ## Highlights
 
-- **Prerendered, then hydrated.** Every room is rendered to static HTML at build time and React adopts that markup in
-  the browser. The page is complete and readable before any JavaScript runs.
-- **Three lenses on one body of work.** Engineering, Product & growth, and Operations & delivery reorder the rooms
-  and rewrite the framing around the same verified facts. The lens lives in the URL hash, so every view is linkable.
-- **Motion with a budget.** One scroll and pointer engine and one stylesheet drive reveals, count-ups, plate graphics
-  and the horizontal gallery walk. All of it sits behind `prefers-reduced-motion`. Lens and theme switches use the
-  View Transitions API where the browser supports it.
-- **Ink on paper.** A raw WebGL fragment shader draws paper fibre and ink that blooms under the cursor. It loads after
-  first paint, renders at reduced resolution, and sleeps whenever nothing is changing.
-- **Daylight and after hours.** Light and dark themes follow the system, can be toggled, and are applied before first
-  paint, so there is no flash. The CV on the page turns with the theme.
-- **Keyboard first.** <kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd> opens a command palette; <kbd>1</kbd> <kbd>2</kbd>
-  <kbd>3</kbd> switch lens; <kbd>d</kbd> switches theme.
-- **Two runtime dependencies:** `react` and `react-dom`.
+- **A scroll film.** A prologue (a caret becomes the Frame, the work arrives on photoreal devices, the name sets), then
+  Build, Ship, Launch, Scale, Grow, Run and an epilogue. Each scene plays once as it comes into view and rests on a
+  readable final frame. **Play the tour** runs the whole film hands-free in about ninety seconds, with captions.
+- **Numbers that move only with what they count.** Release ticks light left to right as the count climbs; a request
+  storm is counted dot by dot; a search chart's label reads the position its line has reached.
+- **Liquid metal, off the main thread.** One fragment shader (domain-warped value noise, finite-difference normals,
+  two positional lights) renders at 0.38x on alternate frames inside a module worker via `OffscreenCanvas`. It
+  refuses software renderers, steps down or bows out when frames run slow, and falls back to a CSS light.
+- **No React in the browser.** React renders the page to HTML at build time. The browser receives that HTML plus
+  about 46 KB (gzipped) of motion code built on GSAP. Every word is real text that reads without scripts.
+- **Two lights, one metal.** Dark and light themes share the same palette family and light directions. Switching is a
+  change of light: colours ease across while the metal blends its lights in order.
+- **Calm when asked.** `prefers-reduced-motion` shows every scene's final frame. Keyboard: the tour pauses with
+  <kbd>Space</kbd> and stops with <kbd>Esc</kbd>; film steps move with the arrow keys.
+- **Measured.** Lighthouse on a 2015 ThinkPad: desktop 97; mobile around 90 with 4x CPU throttling; CLS 0;
+  accessibility, best practices and SEO 100.
 
 ## Tech stack
 
-| Area     | Choice                                                                            |
-| -------- | --------------------------------------------------------------------------------- |
-| UI       | React 19, TypeScript (strict)                                                     |
-| Build    | Vite 6: client build, SSR build, then a prerender step                            |
-| Styling  | Plain CSS with custom properties; self-hosted variable fonts                      |
-| Graphics | Raw WebGL (no library)                                                            |
-| Quality  | ESLint (typescript-eslint, React Hooks rules), Prettier, content and asset checks |
-| CI       | GitHub Actions on every push and pull request; Dependabot for updates             |
-| Hosting  | Cloudflare Pages                                                                  |
+| Area     | Choice                                                                                  |
+| -------- | --------------------------------------------------------------------------------------- |
+| Markup   | React 19 and TypeScript (strict), rendered at build time only                           |
+| Motion   | GSAP 3 (core and ScrollToPlugin), IntersectionObserver                                  |
+| Graphics | Raw WebGL in a module worker (`OffscreenCanvas`), with an on-page fallback              |
+| Build    | Vite 8: client build, SSR build, then a prerender step                                  |
+| Styling  | Plain CSS with custom properties and container queries; self-hosted variable fonts      |
+| Quality  | ESLint (typescript-eslint), Prettier, a verify gate for content, assets and bundle size |
+| CI       | GitHub Actions on every push and pull request; Dependabot for updates                   |
+| Hosting  | Cloudflare Pages                                                                        |
 
 ## Getting started
 
@@ -58,7 +61,7 @@ npm run dev
 | `npm run preview`                 | Serve the production build locally                                            |
 | `npm run lint`                    | ESLint                                                                        |
 | `npm run format` / `format:check` | Prettier write / check                                                        |
-| `npm run verify`                  | Content rules, strict type-check, and a full production build with prerender  |
+| `npm run verify`                  | Content rules, assets, strict type-check, production build and bundle budget  |
 | `npm run check`                   | `lint`, `format:check` and `verify`: the same gate CI runs                    |
 | `npm run deploy`                  | `verify`, then upload `dist/` to Cloudflare Pages                             |
 
@@ -66,36 +69,37 @@ npm run dev
 
 ```text
 .
-├── index.html               HTML shell; sets the theme before first paint
-├── public/                  Static files served as-is: fonts, screenshots, CV files, headers, robots.txt
+├── index.html               HTML shell; applies the saved theme and holds the stage before first paint
+├── public/                  Fonts, device composites, the staff console sample, CV files, headers, robots.txt
 ├── scripts/
-│   ├── prerender.mjs        Injects the server-rendered app into dist/index.html
-│   └── verify.mjs           Content rules, asset checks, type-check and build
+│   ├── prerender.mjs        Renders the app at build time and injects it into dist/index.html
+│   └── verify.mjs           Facts, copy rules, assets, type-check, build, and what ships to the browser
 ├── src/
-│   ├── main.tsx             Client entry: hydrates the prerendered markup
+│   ├── main.ts              Browser entry: styles and motion only (renders the page itself only in dev)
 │   ├── entry-server.tsx     Build-time render used by the prerender step
-│   ├── App.tsx              Page composition, keyboard shortcuts, routing by URL hash
-│   ├── components/          Header, Hero, Walk (gallery), CaseView, Method, Exhibits, Take (CV), Palette, …
-│   ├── data/                portfolioData.ts: every piece of content on the site
-│   ├── lib/                 Hooks (lens, theme, in-view), motion engine, WebGL ink layer
-│   ├── styles/              Global styles and the motion stylesheet
-│   └── types/               Content model types
+│   ├── App.tsx              The film, chapter by chapter
+│   ├── content/             Every word, figure and link on the site, typed
+│   ├── components/          Stage (prologue), Chrome, Chapter, scenes, Run (films), Epilogue
+│   ├── motion/              Boot, the prologue, cursor, rail, scenes, films, tour, theme, and the liquid metal
+│   └── styles/              Tokens, base, stage, chrome, chapters, scenes, films, cursor
 └── docs/                    README images
 ```
 
 ## How it works
 
-**Content model.** All copy, figures and links live in `src/data/portfolioData.ts`, typed by
-`src/types/portfolio.ts`. Components render whatever the data describes; the lens decides order and framing.
+**Content.** All copy, figures and links live in `src/content`. Components lay it out and never invent text.
 
-**Rendering.** `npm run build` produces a client bundle and an SSR bundle, then `scripts/prerender.mjs` renders the
-default view to HTML and writes it into `dist/index.html`. In the browser, `main.tsx` hydrates that markup. State that
-depends on the browser (theme, reduced motion) is read with `useSyncExternalStore`, with server snapshots that match
-the prerendered HTML.
+**Rendering.** `npm run build` builds the client and an SSR bundle, then `scripts/prerender.mjs` renders `App` to
+HTML. Each scene is rendered in its final state, so the page reads completely with scripts off. In the browser,
+`src/motion` arms each scene just before it scrolls into view and plays it once.
 
-**Quality gate.** `npm run check` must pass before anything ships. Besides linting and formatting, `verify` checks the
-content itself: every room and lens names real items exactly once, every referenced screenshot and font exists, and
-wording rules hold across everything shipped to the browser.
+**Motion.** Each chapter's words reveal as they arrive; its scene plays when it is mostly in view, and its beats light
+in step with the scene. The opening and the films are GSAP timelines; the metal takes small commands (palette, ripple,
+calm) from the page and draws on its own thread.
+
+**Quality gate.** `npm run check` must pass before anything ships. `verify` checks the content itself (required facts
+and proof links, wording rules across everything shipped), that every referenced asset exists, that React stays out of
+the browser bundle, and that shipped scripts stay under 60 KB gzipped.
 
 ## Deployment
 
@@ -105,5 +109,6 @@ wording rules hold across everything shipped to the browser.
 ## Licence
 
 Copyright © 2026 Karim Abdou. All rights reserved. The source is public to read; it is not licensed for reuse. See
-[LICENSE](LICENSE). The Fraunces and Inter Tight fonts are used under the SIL Open Font License 1.1
-(`public/fonts/OFL-*.txt`). Product names and screenshots belong to their respective owners.
+[LICENSE](LICENSE). Instrument Sans and Hanken Grotesk are used under the SIL Open Font License 1.1
+(`public/fonts/OFL-*.txt`). Device mockups are composited from LS Graphics' free MacBook Pro and iPhone kits; only
+the finished images are published. Product names and screenshots belong to their respective owners.
